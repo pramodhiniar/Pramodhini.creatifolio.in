@@ -19,9 +19,12 @@
   var pageNodes = [];          // head nodes owned by the current page
 
   /* ---------- helpers ---------- */
+  // Phone layout only on actual phones (touch + small screen), or a really narrow window.
+  // Laptops always get the desktop layout, however the window is sized.
   function isMobile() {
-    var w = window.innerWidth, h = window.innerHeight;
-    return w < 700 || (w < 1000 && h > w);
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var shortSide = Math.min(screen.width || 9999, screen.height || 9999);
+    return (coarse && shortSide <= 600) || window.innerWidth < 520;
   }
   function fileFor(route, zoom, mobile) {
     var base = ROUTES[route] || 'PortfolioHome';
@@ -216,8 +219,17 @@
   if (!ROUTES[path]) path = '/';
   show(path, path !== '/', 'replace');
 
-  /* keep the song position if someone reloads */
+  /* song volume: fixed at 45%, whatever a page asks for */
+  var VOLUME = 0.45;
   var bgm = document.querySelector('audio.bgm');
+  if (bgm) {
+    try {
+      var vd = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'volume');
+      vd.set.call(bgm, VOLUME);
+      Object.defineProperty(bgm, 'volume', { configurable: true, get: function () { return vd.get.call(bgm); }, set: function () { vd.set.call(bgm, VOLUME); } });
+    } catch (e) {}
+  }
+  /* keep the song position if someone reloads */
   if (bgm) {
     var t = 0; try { t = parseFloat(sessionStorage.getItem('bgmTime') || '0'); } catch (e) {}
     if (t > 0) bgm.addEventListener('loadedmetadata', function () { try { bgm.currentTime = t; } catch (e) {} }, { once: true });
