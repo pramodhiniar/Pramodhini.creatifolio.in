@@ -24,6 +24,12 @@
     'background:#5E6F3D url(/assets/sky_base.webp) center/cover no-repeat}' +
     'body[data-kind=fixed] img.base[src*="sky_base"]{display:none!important}' +
     'body[data-mobile="1"] .np{display:none!important}' +
+    'body[data-mobile="0"] .devnote{left:auto!important;top:auto!important;right:40px!important;bottom:150px!important;width:auto!important;white-space:nowrap}' +
+    'body[data-mobile="1"] .devnote{left:0!important;right:0!important;top:724px!important;width:max-content!important;margin:0 auto;font-size:16px;white-space:nowrap}' +
+    'body[data-mobile="1"] .root:has(.devnote.go) .hint{animation:hintswap 3s ease forwards}' +
+    '@keyframes hintswap{0%,15%{opacity:1}25%,80%{opacity:0}100%{opacity:1}}' +
+    '.hicard .email,body[data-mobile="1"] .email{white-space:nowrap!important;word-break:normal!important}' +
+    'body[data-mobile="1"] .email{font-size:18px!important}' +
     'body[data-kind=fixed] .root{background:transparent!important}' +
     'body[data-kind=fixed] .skybg,body[data-kind=fixed] .scene>.skybg{display:none!important}' +
     'body[data-kind=fixed] .panel{box-shadow:none!important}' +
