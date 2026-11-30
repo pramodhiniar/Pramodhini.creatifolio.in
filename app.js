@@ -70,7 +70,7 @@
     root.addEventListener('scroll', onCueScroll, { passive: true });
     cueTimer = setTimeout(function () { if (root.scrollTop < 40) cue.classList.add('on'); }, zoom ? 1700 : 700);
   }
-  function onCueScroll() { if (cueRoot && cueRoot.scrollTop > 40) { hideCue(); cueRoot.removeEventListener('scroll', onCueScroll); } }
+  function onCueScroll() { if (!cueRoot) return; if (cueRoot.scrollTop > 40) hideCue(); else if (!cue.classList.contains('on')) { clearTimeout(cueTimer); cueTimer = setTimeout(function () { if (cueRoot && cueRoot.scrollTop <= 40) cue.classList.add('on'); }, 250); } }
   cue.addEventListener('click', function () {
     if (!cueRoot) return;
     var by = Math.round(cueRoot.clientHeight * 0.85);
@@ -309,8 +309,8 @@
   if (!ROUTES[path]) path = '/';
   show(path, path !== '/', 'replace');
 
-  /* song volume: fixed at 45%, whatever a page asks for */
-  var VOLUME = 0.45;
+  /* song volume: fixed at 20%, whatever a page asks for */
+  var VOLUME = 0.2;
   var bgm = document.querySelector('audio.bgm');
   if (bgm) {
     try {
