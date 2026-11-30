@@ -14,6 +14,18 @@
   };
 
   var app = document.getElementById('app');
+
+  /* full-bleed background: on the home screen the paper texture covers the whole window,
+     so wide or tall screens don't show bands at the sides */
+  var bgCss = document.createElement('style');
+  bgCss.textContent =
+    'html{background:#5E6F3D url(/assets/sky_base.webp) center/cover no-repeat fixed}' +
+    'html body{background:transparent}' +
+    'body[data-kind=fixed] .root{background:transparent!important}' +
+    'body[data-kind=fixed] .skybg,body[data-kind=fixed] .scene>.skybg{display:none!important}' +
+    'body[data-kind=fixed] .panel{box-shadow:none!important}' +
+    '#v-about:checked~.root .about,#v-projects:checked~.root .projects,#v-gallery:checked~.root .gallery{box-shadow:-20px 0 60px rgba(15,45,77,.18)!important}';
+  document.head.appendChild(bgCss);
   var cache = {};
   var current = null;          // { route, zoom, file, mobile, root, w, h, kind }
   var pageNodes = [];          // head nodes owned by the current page
@@ -228,6 +240,18 @@
       vd.set.call(bgm, VOLUME);
       Object.defineProperty(bgm, 'volume', { configurable: true, get: function () { return vd.get.call(bgm); }, set: function () { vd.set.call(bgm, VOLUME); } });
     } catch (e) {}
+  }
+  /* song stops when the visitor leaves (other tab, other app, locked phone, closed page)
+     and picks up again when they come back, if it was playing */
+  if (bgm) {
+    var pauseRaw = HTMLMediaElement.prototype.pause, wasPlaying = false;
+    var leave = function () { if (!bgm.paused) { wasPlaying = true; pauseRaw.call(bgm); } };
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) leave();
+      else if (wasPlaying) { wasPlaying = false; var p = bgm.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('blur', function () { if (document.hidden) leave(); });
   }
   /* keep the song position if someone reloads */
   if (bgm) {
