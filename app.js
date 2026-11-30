@@ -5,12 +5,12 @@
 (function () {
   'use strict';
 
-  var ROUTES = { '/': 'PortfolioHome', '/brief': 'Brief', '/heed': 'Heed', '/freshmenu': 'Freshmenu', '/midpoint': 'Midpoint' };
-  var SLUG = { PortfolioHome: '/', Brief: '/brief', Heed: '/heed', Freshmenu: '/freshmenu', Midpoint: '/midpoint' };
+  var ROUTES = { '/': 'PortfolioHome', '/brief': 'Brief', '/heed': 'Heed', '/freshmenu': 'Freshmenu', '/midpoint': 'Midpoint', '/about': 'About' };
+  var SLUG = { PortfolioHome: '/', Brief: '/brief', Heed: '/heed', Freshmenu: '/freshmenu', Midpoint: '/midpoint', About: '/about' };
   var TITLES = {
     PortfolioHome: 'Pramodhini · AI-native product designer',
     Brief: 'Brief · Pramodhini', Heed: 'Heed · Pramodhini',
-    Freshmenu: 'FreshMenu · Pramodhini', Midpoint: 'Midpoint · Pramodhini'
+    Freshmenu: 'FreshMenu · Pramodhini', Midpoint: 'Midpoint · Pramodhini', About: 'About me · Pramodhini'
   };
 
   var app = document.getElementById('app');
@@ -92,7 +92,7 @@
   }
   function fileFor(route, zoom, mobile) {
     var base = ROUTES[route] || 'PortfolioHome';
-    if (base !== 'PortfolioHome') base += zoom ? 'Zoom' : 'Short';
+    if (base === 'About') base += 'Zoom'; else if (base !== 'PortfolioHome') base += zoom ? 'Zoom' : 'Short';
     return base + (mobile ? 'Mobile' : '');
   }
   function routeFromFile(href) {
