@@ -19,13 +19,18 @@
      so wide or tall screens don't show bands at the sides */
   var bgCss = document.createElement('style');
   bgCss.textContent =
-    'html{background:#5E6F3D url(/assets/sky_base.webp) center/cover no-repeat fixed}' +
-    'html body{background:transparent}' +
+    'html{background:#5E6F3D}html body{background:transparent}' +
+    '#bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;' +
+    'background:#5E6F3D url(/assets/sky_base.webp) center/cover no-repeat}' +
+    'body[data-kind=fixed] img.base[src*="sky_base"]{display:none!important}' +
+    'body[data-mobile="1"] .np{display:none!important}' +
     'body[data-kind=fixed] .root{background:transparent!important}' +
     'body[data-kind=fixed] .skybg,body[data-kind=fixed] .scene>.skybg{display:none!important}' +
     'body[data-kind=fixed] .panel{box-shadow:none!important}' +
     '#v-about:checked~.root .about,#v-projects:checked~.root .projects,#v-gallery:checked~.root .gallery{box-shadow:-20px 0 60px rgba(15,45,77,.18)!important}';
   document.head.appendChild(bgCss);
+  var bgEl = document.createElement('div'); bgEl.id = 'bg'; bgEl.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(bgEl, document.body.firstChild);
   var cache = {};
   var current = null;          // { route, zoom, file, mobile, root, w, h, kind }
   var pageNodes = [];          // head nodes owned by the current page
@@ -179,6 +184,7 @@
       var kind = /auto|scroll/.test(root.style.overflowY) ? 'scroll' : 'fixed';
       current = { route: route, zoom: zoom, file: file, mobile: mobile, root: root, w: w, h: h, kind: kind };
       document.body.dataset.kind = kind;
+      document.body.dataset.mobile = mobile ? '1' : '0';
       fit();
       mountTemplate(app, sc ? sc.textContent : 'class Component extends DCLogic{renderVals(){return {}}}', props);
 
