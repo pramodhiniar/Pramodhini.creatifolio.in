@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreshMenu — case study</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0;background:#5E6F3D}
+.sky{background:#5E6F3D;color:#FFF8EE;font-family:Inter,system-ui,sans-serif}
+.card{color:#0F2D4D;background:#FFF8EE;border-radius:24px;box-shadow:0 14px 34px rgba(15,45,77,.12)}
+.pill{color:#0F2D4D;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,248,238,.85);font-size:14px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:400}
+.ph{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(15,45,77,.22);flex:none}
+.cap{font-size:14px;color:rgba(255,248,238,.82);text-align:center}
+.hand{position:absolute;left:-80px;top:0;width:1600px;height:900px;pointer-events:none}
+.spec{position:absolute;right:17px;top:238px;margin:0;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFF8EE;white-space:nowrap;transition:opacity .4s}
+.vinyl{transform-origin:50.1px 51.1px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hand img{display:block;user-select:none;pointer-events:none}
+.cam{transform-origin:14.4px 17.9px;animation:sway 4.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2deg)}}
+.keys{transform-origin:19.5px 13px;animation:jingle 6.5s ease-in-out infinite}
+@keyframes jingle{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}60%{transform:rotate(-1.5deg)}72%{transform:rotate(0)}75%{transform:rotate(-7deg)}79%{transform:rotate(6deg)}83%{transform:rotate(-4.5deg)}87%{transform:rotate(3deg)}91%{transform:rotate(-1.5deg)}95%{transform:rotate(.5deg)}}
+.foam{transform-origin:50% 55%}
+.skybg{position:absolute;left:-80px;top:0;width:1600px;height:900px;pointer-events:none}
+.skybg img{display:block}
+.bigname{position:absolute;left:10px;top:-29px;margin:0;font-family:Fraunces,Georgia,serif;font-size:334px;font-weight:400;letter-spacing:-.045em;line-height:.8;white-space:nowrap;color:#FFF8EE;pointer-events:none;transition:opacity .4s}
+.grip{position:absolute;inset:0;transform-origin:469px 900px;transform:translateX(60px) scale(.76)}
+.nav{position:absolute;right:16px;bottom:48px;display:flex;flex-direction:column;align-items:flex-end;gap:0;transition:opacity .4s;z-index:3}
+.nav span{position:relative;padding:0;line-height:24px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFF8EE;cursor:pointer;outline:none}
+.nav span::after{content:"";position:absolute;left:0;right:.16em;bottom:0;height:2px;background:#FFF8EE;transform:scaleX(0);transform-origin:100% 50%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nav span:hover::after,.nav span:focus-visible::after{transform:scaleX(1)}
+.pcard{display:flex;align-items:center;gap:18px;padding:12px 18px 12px 12px;border-radius:18px;background:#F1E8DA;text-decoration:none;color:#14243A;transition:transform .2s,background .2s}
+.pcard:hover,.pcard:focus-visible{background:#EADFCC;transform:translateX(-4px);outline:none}
+.pcard img{width:96px;height:76px;object-fit:contain;flex:none}
+.pcard b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+.pcard em{display:block;font-style:normal;font-size:14px;line-height:1.4;color:#56607A}
+.tagline{position:absolute;left:18px;bottom:48px;width:520px;margin:0;font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;line-height:24px;color:#FFF8EE;transition:opacity .4s}
+.tagline .lbl{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#FFF8EE}
+.tagline i{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;line-height:1.5;color:#FFF8EE}
+.stk{position:absolute;right:16px;bottom:42px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFF8EE;cursor:pointer;transition:opacity .4s;z-index:3}
+.stk::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:#FFF8EE;transform:scaleX(.35);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.stk i{font-style:normal;display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.stk:hover::after,.stk:focus-visible::after{transform:scaleX(1)}
+.stk:hover i,.stk:focus-visible i{transform:translateX(4px)}
+.stk:focus-visible{outline:none}
+.zo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#5E6F3D;pointer-events:none}
+.zo .stage{position:absolute;inset:0;transform:var(--end)}
+.zo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,111,61,.94) 0%,rgba(94,111,61,.85) 36%,rgba(94,111,61,0) 56%),linear-gradient(180deg,rgba(94,111,61,0) 75%,#5E6F3D 100%)}
+.hz{position:relative}
+.zo .intro{position:absolute;inset:0}
+.zo .bigname{opacity:0}
+.zo .stage{transform:none;animation:dive 1.2s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes dive{to{transform:var(--end)}}
+.zo .intro,.zo .mintro,.zo .bigname{animation:out .35s ease forwards}
+.zo .bigname{opacity:1}
+@keyframes out{to{opacity:0}}
+.zo::after{opacity:0;animation:fadein .6s ease 1s forwards}
+@keyframes fadein{to{opacity:1}}
+.in{animation:rise .6s cubic-bezier(.2,.8,.2,1) 1s both}.in2{animation-delay:1.1s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.zo .stage{animation-duration:.01s}.in{animation:none}}
+</style>
+<style>
+.np{position:absolute;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:0;border-radius:999px;background:rgba(255,248,238,.94);color:#0F2D4D;font-family:Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(15,45,77,.16);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s}
+.np.on{opacity:1;transform:none;pointer-events:auto}
+.np img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.np span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}
+.np small{font-size:10px;font-weight:600;letter-spacing:.14em;color:#56607A}
+.np b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:14px}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:6px;background:#0F2D4D;border-radius:2px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+.np.paused .eq i{animation:none;height:4px}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion: reduce){.eq i{animation:none;height:8px}}
+</style>
+</helmet>
+<div class="sky" style="width: 1440px; height: 900px; overflow-y: auto; position: relative"><div style="position: sticky; top: 0; height: 0; z-index: 40"><button class="np {{ npCls }}" type="button" onClick="{{ toggleMusic }}" aria-label="{{ musicAria }}" style="position: absolute; right: 20px; top: 20px"><img src="/assets/cover96.webp" alt=""><span><small>{{ npLabel }}</small><b>Edge of the Earth · The Beaches</b></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+<header style="position: relative; height: 900px; padding: 48px 96px; box-sizing: border-box">
+<div class="zo" role="img" aria-label="Zooming into the white box in my hand"><div class="stage" style="transform-origin: 636.9px 406.0px; --end: translate(373.1px,-6.0px) scale(3.947)"><div class="scene"><div class="skybg"><img src="/assets/sky_base.webp" alt="" style="position: absolute; left: 0; top: 0; width: 1600px; height: 900px"></div><h1 class="bigname">Pramodhini</h1><div class="grip"><div class="hand" role="img" aria-label="Illustration: a hand holding an iced coffee, a small white box, a boarding pass and a fineliner pen, with a red ring, a keychain and a film camera on a strap, against a blue sky"><img src="/assets/hand_fg.webp" alt="" style="position: absolute; left: 390px; top: 39px; width: 655px; height: 861px"><img class="foam" src="/assets/foam.webp" alt="" style="position: absolute; left: 691px; top: 100px; width: 241px; height: 80px"><img class="cam" src="/assets/cam.webp" alt="" style="position: absolute; left: 638px; top: 319px; width: 378px; height: 542px"><div class="keys" style="position: absolute; left: 915px; top: 306px; width: 219px; height: 291px"><img src="/assets/keys.webp" alt="" style="position: absolute; left: 0; top: 0; width: 185px; height: 291px"><img class="vinyl" src="/assets/vinyl.webp" alt="" style="position: absolute; left: 117px; top: 175px; width: 102px; height: 100px"></div></div></div></div></div><div class="intro" aria-hidden="true"><p class="spec">AI-native product designer — UI/UX &amp; Branding</p><p class="tagline">Everything I’m holding is a project,<br>except the coffee (I don’t share).<br><i>Got something for me? Say Hi!</i></p><nav class="nav" aria-label="Portfolio"><span for="v-projects" tabindex="0">Projects</span><span for="v-about" tabindex="0">About me</span><span for="v-gallery" tabindex="0">Gallery</span><span class="stk">Say hi</span></nav></div></div>
+<a href="PortfolioHome.dc.html" class="pill hz in" style="text-decoration: none; color: #0F2D4D">← Back to my hand</a>
+<div class="in in2" style="position: absolute; left: 96px; top: 300px; width: 560px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 14px; font-weight: 600; letter-spacing: .12em">THE WHITE BOX</span>
+<h1 class="serif" style="margin: 0; font-size: 120px; line-height: .9; letter-spacing: -.03em">FreshMenu</h1>
+<p class="serif" style="margin: 0; font-size: 32px; line-height: 1.2">FreshMenu’s own app, built to win orders back from delivery apps.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="pill">Concept project</span><span class="pill">Strategy · UX · UI · identity</span><span class="pill">2026 · 2 weeks</span></div><a href="https://www.behance.net/gallery/259157167/Freshmenu" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #0F2D4D; color: #FFF8EE; text-decoration: none; font-weight: 600; font-size: 16px">View full case study on Behance ↗</a></div>
+</header>
+<section style="padding: 0 96px 96px"><div class="card" style="padding: 48px 56px; display: flex; gap: 64px; align-items: center">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: #4A5D78">THE PROBLEM</span><p class="serif" style="margin: 0; font-size: 34px; line-height: 1.2">People eat FreshMenu but order it through delivery apps, so FreshMenu never gets them back.</p></div>
+<div style="display: flex; gap: 48px"><div style="display: flex; flex-direction: column; max-width: 220px"><span class="serif" style="font-size: 56px; line-height: 1">One</span><span style="font-size: 15px; color: #4A5D78">nudge a day</span></div><div style="display: flex; flex-direction: column; max-width: 220px"><span class="serif" style="font-size: 36px; line-height: 1">Direct-only</span><span style="font-size: 15px; color: #4A5D78">sticker rewards</span></div></div></div></section>
+<section style="padding: 0 96px 96px; display: flex; flex-direction: column; gap: 32px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .12em">THE IDEA</span>
+<div style="display: flex; justify-content: center; gap: 56px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px; align-items: center"><div class="ph" style="width: 244px; height: 528px; border-radius: 27px"><div style="width: 393px; height: 852px; transform: scale(0.62); transform-origin: top left"><img src="/assets/screens/FreshmenuHome.webp" alt="" style="display:block;width:393px;height:852px"></div></div><figcaption class="cap">The next meal, first</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px; align-items: center"><div class="ph" style="width: 244px; height: 528px; border-radius: 27px"><div style="width: 393px; height: 852px; transform: scale(0.62); transform-origin: top left"><img src="/assets/screens/FreshmenuSticker.webp" alt="" style="display:block;width:393px;height:852px"></div></div><figcaption class="cap">A sticker in every bag, and in the app</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 14px; align-items: center"><div class="ph" style="width: 244px; height: 528px; border-radius: 27px"><div style="width: 393px; height: 852px; transform: scale(0.62); transform-origin: top left"><img src="/assets/screens/FreshmenuTiffin.webp" alt="" style="display:block;width:393px;height:852px"></div></div><figcaption class="cap">Your steel tiffin fills up</figcaption></figure></div></section>
+<section style="padding: 0 96px 96px; display: flex; flex-direction: column; gap: 24px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .12em">WHAT I CHANGED MY MIND ABOUT</span>
+<div style="display: flex; gap: 20px"><div class="card" style="flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; color: #4A5D78; text-decoration: line-through">Points and discounts</span><span class="serif" style="font-size: 26px; line-height: 1.15">Stickers on a steel tiffin</span></div><div class="card" style="flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; color: #4A5D78; text-decoration: line-through">Separate lunch and dinner</span><span class="serif" style="font-size: 26px; line-height: 1.15">One app, the next meal</span></div><div class="card" style="flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; color: #4A5D78; text-decoration: line-through">Compete on discounts</span><span class="serif" style="font-size: 26px; line-height: 1.15">Give a reason to order direct</span></div></div></section>
+<a href="MidpointShort.dc.html" style="display: flex; align-items: center; gap: 28px; margin: 0 96px; padding: 28px 40px; border-radius: 28px 28px 0 0; background: #FFF8EE; text-decoration: none; color: #0F2D4D">
+<img src="/assets/crops/pen.webp" alt="" style="width: 110px; height: 90px; object-fit: contain">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600; letter-spacing: .12em; color: #4A5D78">NEXT IN MY HAND</span><span class="serif" style="font-size: 40px">Midpoint · the pen</span></span><span class="serif" style="font-size: 40px">→</span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const self = this;
+    const A = () => document.querySelector('audio.bgm');
+    const save = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+    const load = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+    const play = () => {
+      const a = A(); if (!a) return Promise.resolve(false);
+      try { a.volume = 0.6; } catch (e) {}
+      if (!self._hooked) {
+        self._hooked = true;
+        const t = parseFloat(load('bgmTime') || '0');
+        const seek = () => { try { if (t > 0 && a.currentTime < 1) a.currentTime = t; } catch (e) {} };
+        if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, { once: true });
+        a.addEventListener('timeupdate', () => save('bgmTime', String(a.currentTime)));
+      }
+      let r; try { r = a.play(); } catch (e) { return Promise.resolve(false); }
+      return Promise.resolve(r).then(() => { self.setState({ playing: true, started: true }); save('bgmPaused', '0'); return true; }, () => false);
+    };
+    const toggleMusic = () => {
+      if (self.state?.playing) { const a = A(); try { if (a) a.pause(); } catch (e) {} self.setState({ playing: false }); save('bgmPaused', '1'); }
+      else { save('bgmPaused', '0'); play(); }
+    };
+    if (!this._auto) {
+      this._auto = true;
+      if (load('bgmPaused') !== '1') {
+        const kick = () => {
+          play().then((ok) => {
+            if (ok) return;
+            const evs = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+            const once = (ev) => {
+              evs.forEach((n) => window.removeEventListener(n, once, true));
+              if (ev && ev.target && ev.target.closest && ev.target.closest('.music, .np')) return;
+              play();
+            };
+            evs.forEach((n) => window.addEventListener(n, once, { capture: true, passive: true }));
+          });
+        };
+        if (document.readyState === 'complete') setTimeout(kick, 400); else window.addEventListener('load', () => setTimeout(kick, 400), { once: true });
+      }
+    }
+    return { toggleMusic, npCls: st.playing ? 'on' : (st.started ? 'on paused' : ''), npLabel: st.playing ? 'NOW PLAYING' : 'PAUSED · TAP TO PLAY', musicAria: st.playing ? 'Pause music: Edge of the Earth by The Beaches' : 'Play music: Edge of the Earth by The Beaches' };
+  }
+}
+</script>
+</body>
+</html>
