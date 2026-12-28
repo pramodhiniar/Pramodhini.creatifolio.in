@@ -65,7 +65,7 @@
     hideCue();
     if (cueRoot) cueRoot.removeEventListener('scroll', onCueScroll);
     cueRoot = null;
-    if (current.kind !== 'scroll') return; cue.querySelector('.long').textContent = /About/.test(current.file || '') ? 'Scroll to see more' : 'Scroll to see the project';
+    if (current.kind !== 'scroll' || /About/.test(current.file || '')) return;
     cueRoot = root;
     root.addEventListener('scroll', onCueScroll, { passive: true });
     cueTimer = setTimeout(function () { if (root.scrollTop < 40) cue.classList.add('on'); }, zoom ? 1700 : 700);
