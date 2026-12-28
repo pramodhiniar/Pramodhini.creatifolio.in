@@ -32,7 +32,7 @@ input.sw{position:absolute;opacity:0;pointer-events:none}
 .hisheet{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:28px 22px 40px;border-radius:26px 26px 0 0;background:#FFF8EE;color:#14243A;box-shadow:0 -12px 40px rgba(15,45,77,.22);display:flex;flex-direction:column;gap:14px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:8}
 #v-hi:checked ~ .root .hisheet{transform:none}
 .hisheet .email{font-family:Fraunces,Georgia,serif;font-size:21px;user-select:all;word-break:break-all}
-.hibtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;flex:1;padding:0 16px;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;border:1.5px solid #14243A}
+.hibtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;flex:1;padding:0 16px;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;border:1.5px solid #14243A;white-space:nowrap;padding:0 14px;flex:1 1 auto}
 .hibtn.solid{background:#14243A;color:#FFF8EE}
 .hibtn.ghost{background:transparent;color:#14243A}
 .hix{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;color:#56607A}
@@ -142,7 +142,7 @@ input.sw{position:absolute;opacity:0;pointer-events:none}
 <label class="hix" for="v-home" aria-label="Close">×</label>
 <span style="font-size: 12px; font-weight: 600; letter-spacing: .12em; color: #56607A">SAY HI</span>
 <span class="email">pramodhini.professional@gmail.com</span>
-<div style="display: flex; gap: 10px"><a class="hibtn solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pramodhini.professional@gmail.com&amp;su=Not%20here%20for%20your%20coffee%2C%20promise&amp;body=Hey%20Pramodhini%2C%0A%0AI%20came%20across%20your%20portfolio%2C%20" target="_blank" rel="noopener" onClick="{{ openGmail }}">Open Gmail</a><button class="hibtn ghost" type="button" onClick="{{ copy }}">{{ copyLabel }}</button></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="hibtn solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pramodhini.professional@gmail.com&amp;su=Not%20here%20for%20your%20coffee%2C%20promise&amp;body=Hey%20Pramodhini%2C%0A%0AI%20came%20across%20your%20portfolio%2C%20" target="_blank" rel="noopener" onClick="{{ openGmail }}">Open Gmail</a><button class="hibtn ghost" type="button" onClick="{{ copy }}">{{ copyLabel }}</button><a class="hibtn ghost" href="https://www.linkedin.com/in/arpramodhini" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </section>
 </div></div>
 </x-dc>
